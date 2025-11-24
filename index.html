@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rod's Rides Mobile Detailing - Professional mobile auto detailing in Lincoln, NE. We come to you! Ceramic coatings, pet hair removal, interior/exterior detailing. Call (402) 217-7209">
+    <title>Rod's Rides Mobile Detailing | Professional Auto Detailing in Lincoln, NE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav {
+            display: none;
+        }
+
+        nav.active {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #1e3a5f;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .header-cta {
+            display: none;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8f 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #e85a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e3a5f;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .trust-badge-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.125rem;
+        }
+
+        /* Services Section */
+        #services {
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Why Choose Us Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .feature h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        /* About Section */
+        #about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-size: 1.125rem;
+            line-height: 1.8;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .reviewer-name {
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        /* How It Works Section */
+        #how-it-works {
+            background: #f8f9fa;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .faq-question {
+            color: #1e3a5f;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8f 100%);
+            color: white;
+        }
+
+        #contact h2,
+        #contact .section-subtitle {
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #ff6b35;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .contact-details p {
+            opacity: 0.95;
+        }
+
+        .contact-details a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1f3a;
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-info p {
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-info a:hover {
+            color: #ff6b35;
+        }
+
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 2.75rem;
+            }
+
+            h2 {
+                font-size: 2.25rem;
+            }
+
+            .hero-ctas {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .trust-badges {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            nav {
+                display: block !important;
+                position: static;
+                padding: 0;
+            }
+
+            nav ul {
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+            }
+
+            .header-cta {
+                display: inline-block;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo">Rod's Rides Mobile Detailing</a>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="tel:4022177209" class="btn btn-primary header-cta">Call Now</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1>Professional Mobile Detailing in Lincoln, NE</h1>
+            <p class="hero-subtitle">Experience the convenience of premium auto detailing that comes to you. No more waiting at shops – we bring professional results to your driveway!</p>
+
+            <div class="hero-ctas">
+                <a href="tel:4022177209" class="btn btn-primary">Call Now: (402) 217-7209</a>
+                <a href="#contact" class="btn btn-secondary">Request Service</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">🚗</span>
+                    <span>Mobile Service – We Come to You</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">⭐</span>
+                    <span>Professional Quality Work</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">✓</span>
+                    <span>100% Customer Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Comprehensive detailing solutions for every vehicle and need</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Full Interior Detailing</h3>
+                    <p>Deep cleaning of carpets, seats, dashboard, and all interior surfaces. Vacuum, steam clean, and condition to restore that new car feel.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Full Exterior Detailing</h3>
+                    <p>Complete hand wash, clay bar treatment, polish, and wax. Your paint will shine like never before with protection that lasts.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Ceramic Coating</h3>
+                    <p>Long-lasting paint protection with hydrophobic properties. Superior shine and protection against the elements for years to come.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🐾</div>
+                    <h3>Pet Hair Removal</h3>
+                    <p>Specialized techniques and tools to completely remove stubborn pet hair from every surface. Perfect for pet owners who refuse to compromise.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Paint Correction</h3>
+                    <p>Remove swirl marks, scratches, and oxidation. Multi-step process to restore your paint's depth, clarity, and gloss.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3>Headlight Restoration</h3>
+                    <p>Restore cloudy, yellowed headlights to crystal clear condition. Improve visibility and appearance with lasting results.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Engine Cleaning</h3>
+                    <p>Safe and thorough engine bay cleaning. Remove years of built-up grime and grease to reveal a like-new engine compartment.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌟</div>
+                    <h3>Complete Detailing Packages</h3>
+                    <p>Full inside and out transformation. Combine interior, exterior, and specialty services for the ultimate vehicle rejuvenation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us">
+        <div class="container">
+            <h2>Why Choose Rod's Rides?</h2>
+            <p class="section-subtitle">What sets us apart from the competition</p>
+
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">📍</div>
+                    <h3>We Come to You</h3>
+                    <p>Save time and hassle – we bring professional detailing to your home, office, or anywhere convenient for you.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Professional Quality</h3>
+                    <p>Premium products and proven techniques deliver showroom results every single time. Your vehicle deserves the best.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Attention to Detail</h3>
+                    <p>We don't cut corners. Every inch of your vehicle gets the meticulous care and attention it deserves.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💯</div>
+                    <h3>Satisfaction Guaranteed</h3>
+                    <p>Your happiness is our priority. We're not done until you're thrilled with the results and can't stop admiring your ride.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Rod's Rides</h2>
+            <div class="about-content">
+                <p>At Rod's Rides Mobile Detailing, we believe your vehicle deserves professional care without the inconvenience of traditional detailing shops. That's why we bring expert detailing services directly to you.</p>
+
+                <p>Proudly serving Lincoln, Nebraska and surrounding areas, we've built our reputation on quality work, honest service, and genuine care for every vehicle we detail. Whether you're preparing for a special event, maintaining your pride and joy, or just want that new car feeling back, we're here to help.</p>
+
+                <p>Our mobile setup is fully equipped with everything needed to deliver exceptional results right in your driveway. We handle everything from basic washes to complete interior/exterior transformations, ceramic coatings, and specialized services like pet hair removal.</p>
+
+                <p>We take pride in our attention to detail and commitment to customer satisfaction. Your time is valuable, and your vehicle is important – that's why we come to you and treat every car like it's our own.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <p class="section-subtitle">Real feedback from satisfied customers</p>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Rod did an incredible job on my SUV! I have two dogs and the pet hair was everywhere. He got every last bit out and the interior looks brand new. The convenience of him coming to my house was a game changer. Highly recommend!"</p>
+                    <p class="reviewer-name">— Sarah M., Lincoln</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Best detailing I've ever had. Rod's attention to detail is unmatched. My car's paint had swirl marks and looked dull. After his paint correction and ceramic coating, it looks better than when I bought it. Professional, punctual, and great prices."</p>
+                    <p class="reviewer-name">— Mike T., Lincoln</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"I was hesitant about mobile detailing at first, but Rod exceeded all expectations. He showed up on time, worked efficiently, and the results were amazing. My truck hasn't looked this good in years. Will definitely be using his services regularly!"</p>
+                    <p class="reviewer-name">— Jennifer L., Waverly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">Getting your vehicle detailed is easy</p>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Contact Us</h3>
+                    <p>Call, email, or fill out our contact form. Tell us about your vehicle and what services you're interested in.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get a Quote</h3>
+                    <p>We'll provide a transparent, upfront quote based on your vehicle's needs. No hidden fees or surprises.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Schedule Service</h3>
+                    <p>Pick a date and time that works for you. We'll come to your home, office, or preferred location.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Enjoy the Results</h3>
+                    <p>Relax while we work our magic. When we're done, you'll have a vehicle that looks and feels amazing!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know</p>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Do you provide all the supplies and equipment?</div>
+                    <div class="faq-answer">Yes! We bring everything needed including our own water, power, and professional-grade products. You don't need to provide anything – just access to your vehicle.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What areas do you serve?</div>
+                    <div class="faq-answer">We primarily serve Lincoln, NE and surrounding areas including Waverly, Hickman, Bennet, and nearby communities. If you're outside this area, contact us – we may still be able to accommodate you.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How long does a typical detailing take?</div>
+                    <div class="faq-answer">It depends on the service. A basic wash might take 1-2 hours, while a complete interior/exterior detail can take 4-6 hours. We'll give you an estimated timeframe when we schedule your appointment.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What payment methods do you accept?</div>
+                    <div class="faq-answer">We accept cash, Venmo, and Zelle for your convenience. Payment is due upon completion of service.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to be present during the detailing?</div>
+                    <div class="faq-answer">Not necessarily! Many customers prefer to leave their vehicle with us and go about their day. We just need access to the vehicle and we'll contact you when we're finished.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What if I'm not satisfied with the results?</div>
+                    <div class="faq-answer">Customer satisfaction is our top priority. If you're not completely happy with any aspect of our work, let us know and we'll make it right. Your happiness is guaranteed.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Ready to Schedule Your Detail?</h2>
+            <p class="section-subtitle">Get in touch and let's make your vehicle shine</p>
+
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/xeoqzled" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicle">Vehicle Type</label>
+                            <select id="vehicle" name="vehicle">
+                                <option value="">Select vehicle type</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="suv">SUV</option>
+                                <option value="truck">Truck</option>
+                                <option value="van">Van/Minivan</option>
+                                <option value="luxury">Luxury Vehicle</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about the services you're interested in..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-method">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3>Call or Text</h3>
+                            <p><a href="tel:4022177209">(402) 217-7209</a></p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Available 7 days a week</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p><a href="mailto:rodsridesllc@gmail.com">rodsridesllc@gmail.com</a></p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">We'll respond within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Service Area</h3>
+                            <p>Lincoln, NE and surrounding areas</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">We come to you!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Rod's Rides Mobile Detailing</h3>
+                <p>Professional Mobile Auto Detailing in Lincoln, NE</p>
+                <p><a href="tel:4022177209">(402) 217-7209</a> | <a href="mailto:rodsridesllc@gmail.com">rodsridesllc@gmail.com</a></p>
+                <p style="margin-top: 1rem;">rodsridesmobile.com</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Rod's Rides Mobile Detailing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+
+        menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        const navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                nav.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = nav.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+
+            if (!isClickInsideNav && !isClickOnToggle && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
